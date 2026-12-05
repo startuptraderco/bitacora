@@ -10,7 +10,7 @@ export default async function HomePage() {
     <div className="hero min-h-screen">
       <div className="grid-bg" aria-hidden />
       <main className="relative mx-auto flex w-full max-w-5xl flex-col px-4 py-8 md:py-12">
-        <AppHeader name={user?.name} />
+        <AppHeader name={user?.name} isAdmin={user?.role === "admin"} />
 
         <section className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           <div>

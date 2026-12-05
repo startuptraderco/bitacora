@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Open_Sans } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
 import { brandName } from "@/lib/config";
 import "./globals.css";
 
@@ -36,7 +37,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full antialiased">
-        <div className="shell min-h-full flex flex-col">{children}</div>
+        <div className="shell min-h-full flex flex-col">
+          <div className="flex-1">{children}</div>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );

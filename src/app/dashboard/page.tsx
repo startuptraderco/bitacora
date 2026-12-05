@@ -35,12 +35,12 @@ export default async function DashboardPage({
   const yearRows = rows.filter((row) => row.tradeDate.startsWith(year));
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-6 md:py-8">
-      <AppHeader name={user.name} />
+    <main className="page-shell">
+      <AppHeader name={user.name} isAdmin={user.role === "admin"} />
 
       <EntryForm today={today} />
 
-      <section className="mt-4 grid gap-4 md:grid-cols-3" aria-label="Resumen">
+      <section className="mt-3 grid gap-2.5 md:grid-cols-3" aria-label="Resumen">
         <SummaryCard
           title="Semana"
           detail={rangeLabel(monday, addDays(monday, 6))}
@@ -54,7 +54,7 @@ export default async function DashboardPage({
         <SummaryCard title="Total" detail="Acumulado" summary={summarize(rows)} />
       </section>
 
-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
+      <div className="mt-3 grid items-start gap-2.5 lg:grid-cols-2">
         <MonthDays month={month} rows={monthRows} isCurrent={month === currentMonth} />
         <YearSummary year={year} selectedMonth={month} rows={yearRows} />
       </div>

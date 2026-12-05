@@ -6,10 +6,14 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("session")?.value;
   const session = await decrypt(token);
-  const isDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+  const isPrivate =
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/") ||
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/");
   const isAuthPage = pathname === "/login" || pathname === "/registro";
 
-  if (isDashboard && !session) {
+  if (isPrivate && !session) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
@@ -21,5 +25,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard", "/dashboard/:path*", "/login", "/registro"],
+  matcher: ["/dashboard", "/dashboard/:path*", "/admin", "/admin/:path*", "/login", "/registro"],
 };

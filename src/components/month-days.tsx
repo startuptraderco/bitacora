@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { dayLabel, monthTitle, rangeLabel, shiftMonth } from "@/lib/dates";
-import { formatAmount, formatEffectiveness, toneClass } from "@/lib/format";
+import { formatAmount, formatEffectiveness, formatRatio, toneClass } from "@/lib/format";
 import { groupByWeek, summarize } from "@/lib/stats";
 import type { DailyResult } from "@/lib/types";
 
@@ -46,12 +46,12 @@ export function MonthDays({
       {weeks.length === 0 ? (
         <p className="muted mt-6 text-sm">Sin días registrados en este mes.</p>
       ) : (
-        <div className="mt-4 space-y-5">
+        <div className="mt-2.5 space-y-2.5">
           {weeks.map((week) => (
             <div key={week.from}>
               <div className="week-head">
                 <span>Semana {rangeLabel(week.from, week.to)}</span>
-                <span className="flex items-center gap-3">
+                <span className="flex items-center gap-2.5">
                   <span>
                     <span className="tone-up">{week.summary.green}</span>
                     {" / "}
@@ -63,7 +63,7 @@ export function MonthDays({
                   </span>
                 </span>
               </div>
-              <ul>
+              <ul className="mt-1">
                 {week.days.map((day) => {
                   const label = dayLabel(day.tradeDate);
                   return (
@@ -87,14 +87,30 @@ export function MonthDays({
       {weeks.length > 0 ? (
         <footer className="total-row">
           <span>Mes</span>
-          <span className="flex items-center gap-3">
+          <span className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1">
+            <span>
+              <span className="muted font-normal">prom verde </span>
+              <span className="tone-up">
+                {summary.green ? formatAmount(summary.avgGreen) : "—"}
+              </span>
+            </span>
+            <span>
+              <span className="muted font-normal">prom rojo </span>
+              <span className="tone-down">
+                {summary.red ? formatAmount(-summary.avgRed) : "—"}
+              </span>
+            </span>
             <span>
               <span className="tone-up">{summary.green}</span>
               {" / "}
               <span className="tone-down">{summary.red}</span>
             </span>
             <span>{formatEffectiveness(summary.effectiveness)}</span>
-            <span className={`week-net ${toneClass(summary.net)}`}>
+            <span>
+              <span className="muted font-normal">R </span>
+              {formatRatio(summary.ratio)}
+            </span>
+            <span className={`month-net ${toneClass(summary.net)}`}>
               {formatAmount(summary.net)}
             </span>
           </span>

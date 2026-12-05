@@ -42,7 +42,7 @@ export function EntryForm({ today }: { today: string }) {
           autoFocus
           required
         />
-        <button type="submit" className="btn-primary" disabled={pending}>
+        <button type="submit" className="entry-save" disabled={pending}>
           {pending ? "Guardando…" : "Guardar"}
         </button>
       </div>

@@ -3,9 +3,15 @@ import Link from "next/link";
 import { logout } from "@/app/actions/auth";
 import { logoPath } from "@/lib/config";
 
-export function AppHeader({ name }: { name?: string }) {
+export function AppHeader({
+  name,
+  isAdmin = false,
+}: {
+  name?: string;
+  isAdmin?: boolean;
+}) {
   return (
-    <header className="mb-6 flex items-center justify-between gap-4">
+    <header className="mb-4 flex items-center justify-between gap-3">
       <Link href={name ? "/dashboard" : "/"} className="shrink-0">
         <Image
           src={logoPath}
@@ -17,7 +23,15 @@ export function AppHeader({ name }: { name?: string }) {
         />
       </Link>
       {name ? (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {isAdmin ? (
+            <Link href="/admin" className="btn-ghost btn-small">
+              Admin
+            </Link>
+          ) : null}
+          <Link href="/dashboard" className="btn-ghost btn-small">
+            Bitácora
+          </Link>
           <span className="hidden text-sm text-[var(--fg-muted)] sm:inline">{name}</span>
           <form action={logout}>
             <button type="submit" className="btn-ghost btn-small">

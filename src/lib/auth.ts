@@ -17,3 +17,9 @@ export async function requireUser(): Promise<PublicUser> {
   if (!user) redirect("/salir");
   return user;
 }
+
+export async function requireAdmin(): Promise<PublicUser> {
+  const user = await requireUser();
+  if (user.role !== "admin") redirect("/dashboard");
+  return user;
+}

@@ -26,6 +26,10 @@ La app también crea las tablas sola la primera vez que alguien se registra, si 
 2. Arriba del dashboard, elegir la fecha (viene con el día de hoy) y escribir el monto: `+2000` o `-1000`.
 3. Si guardas la misma fecha otra vez, ese día se actualiza.
 
+## Admin
+
+`mauro@startuptrader.co` es admin. En `/admin` puede ver usuarios, su performance (días, verdes/rojos, efectividad, neto) y cambiarles la contraseña.
+
 ## Qué calcula el dashboard
 
 Para la semana en curso (lunes a domingo), el mes en curso, el año y el total acumulado:

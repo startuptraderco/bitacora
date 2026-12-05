@@ -17,13 +17,13 @@ export function SummaryCard({
         <p className="muted text-xs">{detail}</p>
       </header>
 
-      <div className="mt-3 flex items-end justify-between gap-3">
+      <div className="mt-2.5 flex items-end justify-between gap-3">
         <p className={`big-number ${toneClass(summary.net)}`}>{formatAmount(summary.net)}</p>
         <p className="text-right">
           <span className="big-number text-white">
             {formatEffectiveness(summary.effectiveness)}
           </span>
-          <span className="muted block text-xs">efectividad</span>
+          <span className="muted mt-0.5 block text-[0.65rem]">efectividad</span>
         </p>
       </div>
 
@@ -52,13 +52,13 @@ export function DayBar({ summary }: { summary: Summary }) {
   const flat = summary.days - summary.green - summary.red;
 
   return (
-    <div className="mt-4">
+    <div className="mt-2.5">
       <div className="day-bar" aria-hidden>
         {summary.green > 0 ? <span className="bg-up" style={{ flexGrow: summary.green }} /> : null}
         {flat > 0 ? <span className="bg-flat" style={{ flexGrow: flat }} /> : null}
         {summary.red > 0 ? <span className="bg-down" style={{ flexGrow: summary.red }} /> : null}
       </div>
-      <p className="mt-2 flex justify-between text-sm">
+      <p className="mt-1.5 flex justify-between text-[0.72rem]">
         <span className="tone-up">
           {summary.green} {summary.green === 1 ? "verde" : "verdes"}
         </span>
