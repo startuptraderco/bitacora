@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StartupTrader · Bitácora
 
-## Getting Started
+Registro diario de trading con login y PostgreSQL. Cada usuario anota la fecha y el monto del día, y ve su efectividad, ratio y promedios por semana, mes, año y acumulado.
 
-First, run the development server:
+## Arranque
+
+PostgreSQL tiene que estar en marcha y existir la base `bitacora`:
 
 ```bash
+createdb bitacora
+cd /Users/startuptrader/bitacora
+npm install
+npm run db:setup
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3001](http://localhost:3001).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copia `.env.example` a `.env.local` si todavía no existe. `DATABASE_URL` apunta a Postgres local y `SESSION_SECRET` firma la cookie de sesión (mínimo 32 caracteres).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+La app también crea las tablas sola la primera vez que alguien se registra, si la base ya existe.
 
-## Learn More
+## Uso
 
-To learn more about Next.js, take a look at the following resources:
+1. Crear cuenta en `/registro`.
+2. Arriba del dashboard, elegir la fecha (viene con el día de hoy) y escribir el monto: `+2000` o `-1000`.
+3. Si guardas la misma fecha otra vez, ese día se actualiza.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Qué calcula el dashboard
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Para la semana en curso (lunes a domingo), el mes en curso, el año y el total acumulado:
 
-## Deploy on Vercel
+- Neto
+- Días verdes y días rojos
+- Efectividad: días verdes / días operados
+- Promedio del día verde y promedio del día rojo
+- Ratio: promedio del día verde / promedio del día rojo, escrito como `1 a 3`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Debajo, a un lado la lista de días del mes agrupada por semana y al otro el resumen del año mes a mes. Las flechas y los meses del resumen cambian el mes que se lista.
